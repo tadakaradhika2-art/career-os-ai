@@ -1,9 +1,8 @@
 import {
   AssessmentDifficulty,
-  VerificationChallenge,
+  InternalVerificationChallenge,
   VerificationQuestion,
 } from "@/types/career";
-
 export const SKILL_CATALOG: {
   name: string;
   category: "Technical" | "AI & Data" | "Product" | "Core";
@@ -587,8 +586,8 @@ const QUESTION_BANKS: Record<BankKey, VerificationQuestion[]> = {
 export function getFallbackChallengeForSkill(
   skillName: string,
   difficulty: AssessmentDifficulty,
-  difficultyReason: string
-): VerificationChallenge {
+  difficultyReason?: string
+): InternalVerificationChallenge {
   const key = resolveBankKey(skillName);
   const questions: VerificationQuestion[] = key
     ? QUESTION_BANKS[key]

@@ -160,6 +160,8 @@ export interface CareerSimulationResult {
   poweredBy: "gemini" | "fallback";
 }
 
+
+// Private question data used only by the server for evaluation.
 export interface VerificationQuestion {
   id: string;
   type: VerificationQuestionType;
@@ -172,13 +174,32 @@ export interface VerificationQuestion {
   rubricHint: string;
 }
 
-export interface VerificationChallenge {
+// Safe question data that can be sent to the browser.
+export type PublicVerificationQuestion = Omit<
+  VerificationQuestion,
+  "correctOptionIndex" | "rubricHint"
+>;
+
+// Complete private challenge used by the server.
+export interface InternalVerificationChallenge {
   skillName: string;
   difficulty: AssessmentDifficulty;
   difficultyReason?: string;
   passThreshold: number;
   rubricSummary: string;
   questions: VerificationQuestion[];
+  poweredBy: "gemini" | "fallback";
+}
+
+// Public challenge sent to the frontend.
+export interface VerificationChallenge {
+  skillName: string;
+  difficulty: AssessmentDifficulty;
+  difficultyReason?: string;
+  passThreshold: number;
+  rubricSummary: string;
+  questions: PublicVerificationQuestion[];
+  assessmentToken: string;
   poweredBy: "gemini" | "fallback";
 }
 

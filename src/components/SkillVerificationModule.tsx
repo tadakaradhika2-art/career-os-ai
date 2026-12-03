@@ -196,13 +196,13 @@ export function SkillVerificationModule({
       const res = await fetch("/api/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "evaluate",
-          skillName: activeSkill.name,
-          difficulty: challenge.difficulty,
-          questions: challenge.questions,
-          answers,
-        }),
+        
+body: JSON.stringify({
+  action: "evaluate",
+  assessmentToken: challenge.assessmentToken,
+  answers,
+}),
+
       });
       if (!res.ok) throw new Error("Failed to evaluate");
       const data = (await res.json()) as VerificationEvaluation;
